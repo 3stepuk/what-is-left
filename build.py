@@ -181,9 +181,9 @@ DAYS = [
 ]
 
 DAILY_PRAYER = [
-    "O Lord my God, I stand before thee with what is left of my life in my hands: a few years, a little strength, some faith. I thank thee for all thou hast given me.",
-    "Show me what thou wouldst have me do with what remains. Make me ready to let go of what is past, willing to begin again, and glad to be led.",
-    "Teach me thy will — not what I would like it to be, but what it is. Through Christ our Lord. Amen.",
+    "If thou art there, this is offered to thee: what is left of my life, in my hands — a few years, a little strength, some faith.",
+    "If thou art there, what else would be worth doing but thy will? Show me what thou wouldst have me do with what remains.",
+    "Make me ready to let go of what is past, willing to begin again, and glad to be led. Through Christ our Lord. Amen.",
 ]
 
 PRAYERS = [
@@ -334,7 +334,7 @@ JS = r"""
   <p>Nine days of praying the Rosary &mdash; one decade, or two &mdash; asking what God wants of the years that remain: not a plan for twenty years, but a way of being of value, somewhere, to someone. Begin on any day.</p>
   <div class="actions">
     <a class="btn primary" href="#day-${allDone ? 1 : next}">${beginLabel}</a>
-    <a class="btn" href="#rule">The Rule</a>
+    <a class="btn" href="#rule">The Rule &mdash; Day 9</a>
   </div>
 </section>
 <figure class="hero-art">
@@ -470,6 +470,7 @@ ${dailyPrayerHTML()}
   <p class="eyebrow">Today &middot; a small act</p>
   <p>${esc(d.act)}</p>
 </div>
+${d.n === 9 ? '<div class="actions" style="justify-content:flex-start;margin:0 0 1.2rem"><a class="btn primary" href="#rule">Write your Rule &mdash; I will &middot; I will not &middot; I will give</a></div>' : ''}
 
 <div class="fatima-word">
   <p class="eyebrow">A word from Fatima</p>
@@ -501,7 +502,7 @@ ${rosaryHTML()}
     view.innerHTML = topbar('rule') + `
 <p class="eyebrow">Day nine &middot; and after</p>
 <h1>The Rule for What Is Left</h1>
-<p class="section-sub">Three lines — not a plan for twenty years, a rule for the next day. Written in pencil, lived in hope. Saved in this browser only; download a copy with the button below.</p>
+<p class="section-sub">The close of Day 9 &mdash; and for the days after. Three lines: not a plan for twenty years, a rule for the next day. Written in pencil, lived in hope. Saved in this browser only; download a copy with the button below.</p>
 
 <div class="rule-field"><label for="r-will">I will&hellip;</label><textarea id="r-will" data-rule="will" placeholder="The one thing I will do.">${esc(r.will || '')}</textarea></div>
 <div class="rule-field"><label for="r-willnot">I will not&hellip;</label><textarea id="r-willnot" data-rule="willnot" placeholder="What I will stop, or refuse.">${esc(r.willnot || '')}</textarea></div>
@@ -590,7 +591,7 @@ ${rows}`;
 
 <div class="prayer-block"><h2>How to pray these nine days</h2>
 <p><b>The Daily Prayer</b> &mdash; said every day. <b>The day&rsquo;s Scripture</b> &mdash; read it aloud, slowly, twice. <b>The question</b> &mdash; do not answer it quickly; carry it through the day. <b>The Rosary</b> &mdash; the opening (Sign of the Cross, Apostles&rsquo; Creed, Our Father, three Hail Marys for faith, hope and charity, Glory Be), then one decade, or two, or all five, with the mysteries proper to the day (Joyful Monday &amp; Saturday &middot; Sorrowful Tuesday &amp; Friday &middot; Glorious Wednesday &amp; Sunday). <b>A word from Fatima</b> &mdash; the Angel&rsquo;s teaching and Our Lady&rsquo;s asks. <b>A small act</b> &mdash; the prayer put into the hands. <b>Your reflection</b> &mdash; one or two honest lines. Then mark the day prayed.</p>
-<p>On the ninth day, write the <a href="#rule">Rule for what is left</a>: <i>I will&hellip; I will not&hellip; I will give&hellip;</i></p>
+<p>On the ninth day &mdash; after the Rosary, as the last act &mdash; write the <a href="#rule">Rule for what is left</a>: <i>I will&hellip; I will not&hellip; I will give&hellip;</i> It is the close of Day 9 and for the days after; it is always in the top bar.</p>
 <p>You need not pray all five decades. <b>One decade is enough; two if you can; all five if you are able.</b> Choose on the day; the beads keep count.</p></div>
 
 <div class="prayer-block"><h2>On discernment</h2>
@@ -601,7 +602,7 @@ ${rows}`;
 <p><b>Another ear.</b> Samuel needed Eli. Take the hard question to a priest or a wise friend.</p></div>
 
 <div class="prayer-block"><h2>Honest notes</h2>
-<p>Scripture: the Douay-Rheims (Challoner) translation. The paintings are public domain, credited with each day. The Fatima prayers are traditional devotional texts. The Daily Prayer is a working text, made for this novena.</p>
+<p>Scripture: the Douay-Rheims (Challoner) translation. The paintings are public domain, credited with each day. The Fatima prayers are traditional devotional texts. The Daily Prayer was written for this novena &mdash; not a traditional text.</p>
 <p>This is a private page for personal prayer &mdash; not an official text, and not a substitute for the counsel of a priest. Reflections and the Rule are kept in this browser only; download them if you want to keep them.</p></div>`;
   }
 
