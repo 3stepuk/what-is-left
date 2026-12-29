@@ -209,6 +209,34 @@ PRAYERS = [
         "Glory be to the Father, and to the Son, and to the Holy Ghost; as it was in the beginning, is now, and ever shall be, world without end. Amen."]},
 ]
 
+ROSARY = {
+    "sign": ("The Sign of the Cross",
+             ["In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]),
+    "creed": ("The Apostles\u2019 Creed", [
+        "I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."]),
+    "our_father": ("The Our Father", [
+        "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]),
+    "hail_mary": ("The Hail Mary", [
+        "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]),
+    "glory_be": ("The Glory Be", [
+        "Glory be to the Father, and to the Son, and to the Holy Spirit; as it was in the beginning, is now, and ever shall be, world without end. Amen."]),
+    "fatima": ("The Fatima Prayer", [
+        "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy. Amen."]),
+    "hail_holy_queen": ("The Hail Holy Queen", [
+        "Hail, Holy Queen, Mother of Mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+        "V. Pray for us, O holy Mother of God.  R. That we may be made worthy of the promises of Christ."]),
+    "collect": ("The Closing Prayer", [
+        "Let us pray. O God, whose only-begotten Son, by his life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we beseech thee, that, meditating upon these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."]),
+}
+
+MYST_SRC = os.path.join(os.path.dirname(HERE), "rosary-mysteries", "data", "mysteries.json")
+
+
+def load_sets():
+    with open(MYST_SRC, encoding="utf-8") as f:
+        data = json.load(f)
+    return {s["key"]: s for s in data["sets"]}
+
 FONTS_CSS = """
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__B64__) format('woff2')}
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,__B64__) format('woff2')}
@@ -234,8 +262,13 @@ JS = r"""
   var DAYS = DATA.days;
   var PRAYERS = DATA.prayers;
   var DAILY = DATA.daily;
+  var SETS = DATA.sets, R = DATA.rosary;
   var K_DONE = 'whatisleft-done', K_NOTES = 'whatisleft-notes', K_RULE = 'whatisleft-rule', K_TALLY = 'whatisleft-tally';
+  var K_CYCLE = 'whatisleft-cycle', K_DECADES = 'whatisleft-decades';
   var view = document.getElementById('view');
+  var MAP15 = { 0: 'glorious', 1: 'joyful', 2: 'sorrowful', 3: 'glorious', 4: 'joyful', 5: 'sorrowful', 6: 'glorious' };
+  var MAP20 = { 0: 'glorious', 1: 'joyful', 2: 'sorrowful', 3: 'glorious', 4: 'luminous', 5: 'sorrowful', 6: 'glorious' };
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function lsGet(k, f) { try { var v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }
@@ -248,6 +281,15 @@ JS = r"""
   function setRule(r) { lsSet(K_RULE, r); }
   function getTally() { var t = lsGet(K_TALLY, {}); return (t && typeof t === 'object') ? t : {}; }
   function setTally(t) { lsSet(K_TALLY, t); }
+  function getCycle() { return lsGet(K_CYCLE, '15') === '20' ? '20' : '15'; }
+  function setCycle(m) { lsSet(K_CYCLE, m); }
+  function getDecades() { var d = parseInt(lsGet(K_DECADES, 1), 10); return (d === 1 || d === 2 || d === 5) ? d : 1; }
+  function setDecades(d) { lsSet(K_DECADES, d); }
+  function setForToday() {
+    var map = getCycle() === '20' ? MAP20 : MAP15;
+    var d = new Date();
+    return { key: map[d.getDay()], weekday: WEEKDAYS[d.getDay()] };
+  }
   function todayStr() { var d = new Date(); return d.getDate() + ' ' + d.toLocaleString('en-GB', {month:'long'}) + ' ' + d.getFullYear(); }
 
   function topbar(cur) {
@@ -289,7 +331,7 @@ JS = r"""
 <section class="hero">
   <p class="eyebrow">A Nine-Day Novena</p>
   <h1>What Is Left</h1>
-  <p>Nine days of discernment &mdash; for the years that remain. A word of Scripture, a word from Fatima, a question to sit with, and a small act. Begin on any day.</p>
+  <p>Nine days of praying the Rosary &mdash; one decade, or two &mdash; asking what God wants of the years that remain: not a plan for twenty years, but a way of being of value, somewhere, to someone. Begin on any day.</p>
   <div class="actions">
     <a class="btn primary" href="#day-${allDone ? 1 : next}">${beginLabel}</a>
     <a class="btn" href="#rule">The Rule</a>
@@ -317,6 +359,7 @@ JS = r"""
     <ol>
       <li><b>The Daily Prayer</b> &mdash; what is left, placed in God&rsquo;s hands.</li>
       <li><b>The day&rsquo;s Scripture</b> &mdash; read it slowly; sit with the question.</li>
+      <li><b>The Rosary</b> &mdash; the opening (Sign of the Cross, the Creed, Our Father, three Hail Marys, Glory Be), then <b>one decade, or two</b> &mdash; or all five &mdash; with the mysteries proper to the day.</li>
       <li><b>A word from Fatima</b> &mdash; the Angel&rsquo;s teaching and Our Lady&rsquo;s asks.</li>
       <li><b>A small act</b> &mdash; the prayer done as well as said.</li>
       <li><b>Your reflection</b> &mdash; write what you notice.</li>
@@ -325,6 +368,72 @@ JS = r"""
   </div>
   <p class="section-sub"><a href="#about">How it works</a> &middot; <a href="#prayers">All the prayers</a> &middot; <a href="#reflections">Your reflections</a></p>
 </section>`;
+  }
+
+  // ---------- ROSARY ----------
+  function beadsHTML() {
+    var out = '';
+    for (var i = 1; i <= 10; i++) out += '<button type="button" class="bead" data-bead="' + i + '" aria-label="Hail Mary ' + i + '"></button>';
+    return out;
+  }
+
+  function mysteryHTML(m, idx, setLabel) {
+    var c = m.credit;
+    return '<article class="myst">' +
+      '<figure class="myst-art"><div class="stage"><img src="' + esc(m.image) + '" alt="' + esc(m.alt || '') + '" width="' + m.dimensions.w + '" height="' + m.dimensions.h + '" loading="lazy"></div>' +
+      '<figcaption class="credit">' + esc(c.artist) + ', <em>' + esc(c.work) + '</em>, ' + esc(c.date) + '. ' + esc(c.licence) + '.</figcaption></figure>' +
+      '<div class="myst-body">' +
+      '<p class="eyebrow">The ' + esc(setLabel) + ' Mysteries &middot; ' + (idx + 1) + ' of 5</p>' +
+      '<h3>' + esc(m.title) + '</h3>' +
+      '<p class="meta"><span><b>Fruit</b> ' + esc(m.fruit) + '</span><span><b>Scripture</b> ' + esc(m.scripture) + '</span></p>' +
+      '<p class="reflection">' + esc(m.reflection) + '</p>' +
+      '<details class="scripture-block"><summary>The Scripture <span class="muted">&middot; Douay-Rheims</span></summary><div class="body"><p class="scripture-text">' + esc(m.scripture_text) + '</p></div></details>' +
+      '<div class="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count">' + beadsHTML() + '</div>' +
+      '<p class="beadnote">Tap a bead for each Hail Mary, holding the mystery in mind.</p>' +
+      '</div></article>';
+  }
+
+  function rosaryHTML() {
+    var s = setForToday();
+    var set = SETS[s.key];
+    var cycle = getCycle();
+    var decades = getDecades();
+    var myst = set.mysteries.slice(0, decades).map(function (m, i) { return mysteryHTML(m, i, set.label); }).join('');
+    return `
+<section id="rosary">
+  <h2 class="section">The Rosary</h2>
+  <p class="section-sub">The mysteries proper to today (${esc(s.weekday)}): the <b>${esc(set.label)} Mysteries</b>. One decade is enough; two if you can; all five if you are able.</p>
+  <div class="seg" role="group" aria-label="How many decades today">
+    <button type="button" data-decades="1" class="${decades === 1 ? 'active' : ''}">One decade</button>
+    <button type="button" data-decades="2" class="${decades === 2 ? 'active' : ''}">Two</button>
+    <button type="button" data-decades="5" class="${decades === 5 ? 'active' : ''}">All five</button>
+  </div>
+  <div class="cycle-toggle" role="group" aria-label="Mystery cycle">
+    <button type="button" data-cycle="15" class="${cycle === '15' ? 'active' : ''}">Traditional (15)</button>
+    <button type="button" data-cycle="20" class="${cycle === '20' ? 'active' : ''}">With Luminous (20)</button>
+  </div>
+  <details><summary>The opening prayers &amp; the Creed</summary><div class="body">
+    <p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima Prayer.</p>
+    <p><b>The Sign of the Cross.</b> ${esc(R.sign[1][0])}</p>
+    <p><b>The Apostles&rsquo; Creed.</b> ${esc(R.creed[1][0])}</p>
+    <p><b>Our Father &middot; three Hail Marys &middot; Glory Be.</b> After the Creed, one Our Father, then three Hail Marys &mdash; for faith, hope and charity &mdash; then the Glory Be.</p>
+  </div></details>
+  <details><summary>The prayers of the decade</summary><div class="body">
+    <p><b>The Our Father.</b> ${esc(R.our_father[1][0])}</p>
+    <p><b>The Hail Mary.</b> ${esc(R.hail_mary[1][0])}</p>
+    <p><b>The Glory Be.</b> ${esc(R.glory_be[1][0])}</p>
+    <p><b>The Fatima Prayer.</b> ${esc(R.fatima[1][0])}</p>
+  </div></details>
+  <div class="mysteries">${myst}</div>
+</section>
+
+<div class="closing">
+  <p class="eyebrow" style="margin-top:0">To close</p>
+  <p><b>The Hail Holy Queen.</b> ${esc(R.hail_holy_queen[1][0])}</p>
+  <p>${esc(R.hail_holy_queen[1][1])}</p>
+  <p><b>The closing prayer.</b> ${esc(R.collect[1][0])}</p>
+  <p class="note">In the name of the Father, and of the Son, and of the Holy Spirit. Amen.</p>
+</div>`;
   }
 
   // ---------- DAY ----------
@@ -366,6 +475,8 @@ ${dailyPrayerHTML()}
   <p class="eyebrow">A word from Fatima</p>
   <p>${d.fatima}</p>
 </div>
+
+${rosaryHTML()}
 
 <section class="reflect">
   <p class="eyebrow">Your reflection &middot; Day ${d.n}</p>
@@ -415,11 +526,32 @@ ${dailyPrayerHTML()}
 
   // ---------- PRAYERS ----------
   function renderPrayers() {
+    var order = `
+<div class="order">
+<h2>The Rosary &mdash; the order</h2>
+<ol>
+<li><b>Opening:</b> the Sign of the Cross &middot; the Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be.</li>
+<li><b>Each decade:</b> Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima Prayer.</li>
+<li><b>To close:</b> the Hail Holy Queen &middot; the closing prayer &middot; the Sign of the Cross.</li>
+</ol>
+<p class="note">The mysteries follow the day of the week: Joyful &mdash; Monday and Saturday &middot; Sorrowful &mdash; Tuesday and Friday &middot; Glorious &mdash; Wednesday and Sunday (with the Luminous, Thursday). One decade is enough; two if you can; all five if you are able.</p>
+</div>`;
     view.innerHTML = topbar('prayers') + `
 <p class="eyebrow">The Prayers</p>
 <h1>The prayers</h1>
-<p class="section-sub">The prayers said across the nine days &mdash; the Angel&rsquo;s teaching at Fatima, the Fatima prayers, and the old prayers the Church has always used.</p>
+<p class="section-sub">The prayers said across the nine days &mdash; the Rosary in its order, the Angel&rsquo;s teaching at Fatima, the Fatima prayers, and the old prayers the Church has always used.</p>
 ${dailyPrayerHTML()}
+${order}
+<h2 class="section">The Rosary &mdash; the prayers</h2>
+<div class="prayer-block"><h2>The Sign of the Cross</h2><p>${esc(R.sign[1][0])}</p></div>
+<div class="prayer-block"><h2>The Apostles&rsquo; Creed</h2><p>${esc(R.creed[1][0])}</p></div>
+<div class="prayer-block"><h2>The Our Father</h2><p>${esc(R.our_father[1][0])}</p></div>
+<div class="prayer-block"><h2>The Hail Mary</h2><p>${esc(R.hail_mary[1][0])}</p></div>
+<div class="prayer-block"><h2>The Glory Be</h2><p>${esc(R.glory_be[1][0])}</p></div>
+<div class="prayer-block"><h2>The Fatima Prayer</h2><p>${esc(R.fatima[1][0])}</p></div>
+<div class="prayer-block"><h2>The Hail Holy Queen</h2><p>${esc(R.hail_holy_queen[1][0])}</p><p>${esc(R.hail_holy_queen[1][1])}</p></div>
+<div class="prayer-block"><h2>The Closing Prayer</h2><p>${esc(R.collect[1][0])}</p></div>
+<h2 class="section">The Fatima prayers</h2>
 ` + PRAYERS.map(function (p) {
       return '<div class="prayer-block"><h2>' + esc(p.title) + '</h2>' +
         (p.sub ? '<p class="note">' + esc(p.sub) + '</p>' : '') +
@@ -457,8 +589,9 @@ ${rows}`;
 <p>Begin on any day. The nine days run as you pray them; if you miss a day, take it up again where you left off.</p></div>
 
 <div class="prayer-block"><h2>How to pray these nine days</h2>
-<p><b>The Daily Prayer</b> &mdash; said every day. <b>The day&rsquo;s Scripture</b> &mdash; read it aloud, slowly, twice. <b>The question</b> &mdash; do not answer it quickly; carry it through the day. <b>A word from Fatima</b> &mdash; the Angel&rsquo;s teaching and Our Lady&rsquo;s asks. <b>A small act</b> &mdash; the prayer put into the hands. <b>Your reflection</b> &mdash; one or two honest lines. Then mark the day prayed.</p>
-<p>On the ninth day, write the <a href="#rule">Rule for what is left</a>: <i>I will&hellip; I will not&hellip; I will give&hellip;</i></p></div>
+<p><b>The Daily Prayer</b> &mdash; said every day. <b>The day&rsquo;s Scripture</b> &mdash; read it aloud, slowly, twice. <b>The question</b> &mdash; do not answer it quickly; carry it through the day. <b>The Rosary</b> &mdash; the opening (Sign of the Cross, Apostles&rsquo; Creed, Our Father, three Hail Marys for faith, hope and charity, Glory Be), then one decade, or two, or all five, with the mysteries proper to the day (Joyful Monday &amp; Saturday &middot; Sorrowful Tuesday &amp; Friday &middot; Glorious Wednesday &amp; Sunday). <b>A word from Fatima</b> &mdash; the Angel&rsquo;s teaching and Our Lady&rsquo;s asks. <b>A small act</b> &mdash; the prayer put into the hands. <b>Your reflection</b> &mdash; one or two honest lines. Then mark the day prayed.</p>
+<p>On the ninth day, write the <a href="#rule">Rule for what is left</a>: <i>I will&hellip; I will not&hellip; I will give&hellip;</i></p>
+<p>You need not pray all five decades. <b>One decade is enough; two if you can; all five if you are able.</b> Choose on the day; the beads keep count.</p></div>
 
 <div class="prayer-block"><h2>On discernment</h2>
 <p><b>The desire.</b> God&rsquo;s will is usually found in what you most deeply desire &mdash; beneath the surface wants. <i>What are you asking for?</i></p>
@@ -497,6 +630,21 @@ ${rows}`;
   });
 
   view.addEventListener('click', function (e) {
+    var bead = e.target.closest ? e.target.closest('.bead') : null;
+    if (bead) {
+      var row = bead.parentNode;
+      var bn = parseInt(bead.getAttribute('data-bead'), 10);
+      var current = 0;
+      var beads = row.querySelectorAll('.bead');
+      for (var bi = 0; bi < beads.length; bi++) if (beads[bi].classList.contains('on')) current = bi + 1;
+      var target = (current === bn) ? 0 : bn;
+      for (var bj = 0; bj < beads.length; bj++) beads[bj].classList.toggle('on', bj < target);
+      return;
+    }
+    var cyc = e.target.closest ? e.target.closest('[data-cycle]') : null;
+    if (cyc) { setCycle(cyc.getAttribute('data-cycle')); rerenderDayFromHash(); return; }
+    var dec = e.target.closest ? e.target.closest('[data-decades]') : null;
+    if (dec) { setDecades(parseInt(dec.getAttribute('data-decades'), 10)); rerenderDayFromHash(); return; }
     var el = e.target;
     while (el && el !== view && el.id !== 'doneBtn' && el.id !== 'dlRule' && el.id !== 'dlNotes') el = el.parentNode;
     if (!el || el === view) return;
@@ -535,6 +683,15 @@ ${rows}`;
     else if (e.key === 'ArrowRight') { e.preventDefault(); location.hash = n < 9 ? '#day-' + (n + 1) : '#home'; }
   });
 
+  function rerenderDayFromHash() {
+    var h = (location.hash || '').replace(/^#day-/, '');
+    var day = parseInt(h, 10);
+    if (day >= 1 && day <= 9 && location.hash.indexOf('#day-') === 0) {
+      renderDay(day);
+      window.scrollTo(0, 0);
+    }
+  }
+
   function route() {
     var h = (location.hash || '#home').replace(/^#/, '');
     if (location.hash.indexOf('#day-') === 0) { renderDay(parseInt(h.slice(4), 10)); window.scrollTo(0, 0); }
@@ -551,7 +708,8 @@ ${rows}`;
 
 
 def build():
-    data = {"days": DAYS, "prayers": PRAYERS, "daily": DAILY_PRAYER}
+    data = {"days": DAYS, "prayers": PRAYERS, "daily": DAILY_PRAYER,
+            "sets": load_sets(), "rosary": ROSARY}
     css = CSS.replace("__FONTS__", fonts_css()) + EXTRA_CSS
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False))
     html = f"""<!DOCTYPE html>
