@@ -45,15 +45,15 @@ EXTRA_CSS = r"""
 DAYS = [
     {
         "n": 1,
-        "title": "What wilt thou have me to do?",
-        "short": "What wilt thou have me to do?",
+        "title": "What do you want me to do?",
+        "short": "What do you want me to do?",
         "verse": "Acts 9:6",
-        "text": "And he, trembling and astonished, said: Lord, what wilt thou have me to do?",
+        "text": "And he, trembling and astonished, said: Lord, what do you want me to do?",
         "image": "images/mysteries/finding.jpg",
         "alt": "The boy Jesus among the doctors in the Temple.",
         "w": 1600, "h": 1284,
         "credit": {"artist": "Albrecht Dürer", "work": "Christ among the Doctors", "date": "1506", "licence": "Public domain"},
-        "reflection": "Saul was on the road with a warrant in his hand, sure of where he was going. Then a light, a voice — and all of it gone. The first prayer of discernment is not a plan. It is a question, asked with a whole life behind it: <em>what wilt thou have me to do?</em> You do not need the answer today. You only need to be willing to ask it.",
+        "reflection": "Saul was on the road with a warrant in his hand, sure of where he was going. Then a light, a voice — and all of it gone. The first prayer of discernment is not a plan. It is a question, asked with a whole life behind it: <em>what do you want me to do?</em> You do not need the answer today. You only need to be willing to ask it.",
         "question": "If the Lord asked you now — what would you want him to ask of you?",
         "act": "Write down one question: the one you would ask him if you could ask only one.",
         "fatima": "At Fatima the Angel asked the children only to pray: <em>Pray, pray very much.</em>",
@@ -61,39 +61,39 @@ DAYS = [
     {
         "n": 2,
         "title": "Speak, Lord",
-        "short": "Speak, Lord, for thy servant heareth",
+        "short": "Speak, Lord, for your servant is listening",
         "verse": "1 Samuel 3:9–10",
-        "text": "And the Lord came, and stood, and he called, as he had called the other times, Samuel, Samuel. And Samuel said: Speak, Lord, for thy servant heareth.",
+        "text": "And the Lord came, and stood, and he called, as he had called the other times, Samuel, Samuel. And Samuel said: Speak, Lord, for your servant is listening.",
         "image": "images/mysteries/annunciation.jpg",
         "alt": "The angel Gabriel kneels before Mary, who bows in consent.",
         "w": 1600, "h": 1280,
         "credit": {"artist": "Fra Angelico", "work": "The Annunciation (Prado)", "date": "c. 1425–1428", "licence": "Public domain"},
-        "reflection": "Samuel did not yet know the Lord: the voice came three times before he recognised it. He needed Eli — someone older, someone who had been listening longer — to tell him how to answer. Most callings are first heard like that: by night, repeated, half-doubted, with another’s help. The answer is not a plan. It is availability: <em>Speak, Lord; thy servant is listening.</em>",
+        "reflection": "Samuel did not yet know the Lord: the voice came three times before he recognised it. He needed Eli — someone older, someone who had been listening longer — to tell him how to answer. Most callings are first heard like that: by night, repeated, half-doubted, with another’s help. The answer is not a plan. It is availability: <em>Speak, Lord; your servant is listening.</em>",
         "question": "Who has been your Eli — and where have you been half-hearing the same voice for years?",
         "act": "Five minutes in silence. No words — only listen.",
-        "fatima": "The Angel’s prayer taught to the children: <em>My God, I believe, I adore, I hope, and I love thee. I ask pardon for those who do not believe, do not adore, do not hope, and do not love thee.</em>",
+        "fatima": "The Angel’s prayer taught to the children: <em>My God, I believe, I adore, I hope, and I love you. I ask pardon for those who do not believe, do not adore, do not hope, and do not love you.</em>",
     },
     {
         "n": 3,
-        "title": "Teach me to do thy will",
-        "short": "Teach me to do thy will",
+        "title": "Teach me to do your will",
+        "short": "Teach me to do your will",
         "verse": "Psalm 142:10",
-        "text": "Teach me to do thy will, for thou art my God: thy good spirit shall lead me into the right land.",
+        "text": "Teach me to do your will, for you are my God: your good spirit will lead me into the right land.",
         "image": "images/mysteries/agony.jpg",
         "alt": "Christ prays in the garden while the disciples sleep.",
         "w": 1600, "h": 1600,
         "credit": {"artist": "Andrea Mantegna", "work": "The Agony in the Garden", "date": "1455–56", "licence": "Public domain"},
-        "reflection": "Nobody is born knowing how to do God’s will. It is taught — as slowly as any craft — by trying, failing, being corrected, trying again. The psalm does not ask to know the future: it asks for a lesson. <em>Teach me to do thy will</em> is a prayer for today’s obedience, not next year’s plan. In the garden he prayed the same prayer, with sweat like blood: <em>not my will, but thine.</em>",
+        "reflection": "Nobody is born knowing how to do God’s will. It is taught — as slowly as any craft — by trying, failing, being corrected, trying again. The psalm does not ask to know the future: it asks for a lesson. <em>Teach me to do your will</em> is a prayer for today’s obedience, not next year’s plan. In the garden he prayed the same prayer, with sweat like blood: <em>not my will, but yours.</em>",
         "question": "Where does my obedience begin? What is the next small thing I know to do?",
         "act": "Do the one thing you have been putting off — as an offering.",
-        "fatima": "At Cana, Our Lady says only: <em>Whatsoever he shall say to you, do ye.</em>",
+        "fatima": "At Cana, Our Lady says only: <em>Do whatever he tells you.</em>",
     },
     {
         "n": 4,
         "title": "By their fruits",
-        "short": "By their fruits you shall know them",
+        "short": "By their fruits you will know them",
         "verse": "Matthew 7:16–17",
-        "text": "By their fruits you shall know them. Do men gather grapes of thorns, or figs of thistles? Even so every good tree bringeth forth good fruit, and the evil tree bringeth forth evil fruit.",
+        "text": "By their fruits you will know them. Do people gather grapes from thorns, or figs from thistles? Even so, every good tree bears good fruit, and the evil tree bears evil fruit.",
         "image": "images/mysteries/visitation.jpg",
         "alt": "Mary greets Elizabeth; the two women embrace.",
         "w": 1600, "h": 1645,
@@ -105,15 +105,15 @@ DAYS = [
     },
     {
         "n": 5,
-        "title": "What hast thou received?",
-        "short": "What hast thou that thou hast not received?",
+        "title": "What have you received?",
+        "short": "What do you have that you have not received?",
         "verse": "1 Corinthians 4:7",
-        "text": "For what hast thou that thou hast not received? And if thou hast received, why dost thou glory, as if thou hadst not received it?",
+        "text": "For what do you have that you have not received? And if you have received it, why do you boast, as if you had not received it?",
         "image": "images/mysteries/institution.jpg",
         "alt": "Christ gives his body and blood at the Last Supper.",
         "w": 1600, "h": 1121,
         "credit": {"artist": "Juan de Juanes", "work": "The Last Supper", "date": "c. 1562", "licence": "Public domain"},
-        "reflection": "The freedom that makes discernment possible is the discovery that nothing is yours. Paul’s question takes the ground from under pride in one stroke: your mind, your health, your years, your faith — all received. And once you have received them, you can give them back. The prayer that follows is Ignatius’s: <em>Take, O Lord, and receive — my liberty, my memory, my understanding, my whole will.</em>",
+        "reflection": "The freedom that makes discernment possible is the discovery that nothing is yours. Paul’s question takes the ground from under pride in one stroke: your mind, your health, your years, your faith — all received. And once you have received them, you can give them back. The prayer that follows is Ignatius’s: <em>Take, O Lord, and receive — my freedom, my memory, my understanding, my whole will.</em>",
         "question": "What have I received that I have been holding as if I made it?",
         "act": "Name five gifts. Then name one you could give away.",
         "fatima": "The Angel taught the children to offer <em>the most precious Body, Blood, Soul and Divinity of Jesus Christ</em> — all that is received, given back.",
@@ -123,7 +123,7 @@ DAYS = [
         "title": "Help my unbelief",
         "short": "I do believe, Lord: help my unbelief",
         "verse": "Mark 9:23",
-        "text": "And immediately the father of the boy crying out, with tears said: I do believe, Lord. Help my unbelief.",
+        "text": "And immediately the father of the boy cried out with tears: I do believe, Lord. Help my unbelief.",
         "image": "images/mysteries/carrying.jpg",
         "alt": "Christ carries the cross.",
         "w": 1600, "h": 2499,
@@ -131,34 +131,34 @@ DAYS = [
         "reflection": "The father’s cry is the honest prayer of anyone who has lived long enough to know their own heart. He does not hide the doubt; he brings it with the faith. God can work with honesty; he cannot work with a performance. Say it as it is.",
         "question": "What is the fear underneath the question I have been afraid to ask?",
         "act": "Say it plainly once today — to God, or to one person you trust.",
-        "fatima": "<em>O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy.</em>",
+        "fatima": "<em>O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of your mercy.</em>",
     },
     {
         "n": 7,
         "title": "Make me know my end",
         "short": "Make me know my end",
         "verse": "Psalm 38:5",
-        "text": "I spoke with my tongue: O Lord, make me know my end. And what is the number of my days: that I may know what is wanting to me.",
+        "text": "I spoke with my tongue: O Lord, make me know my end. And what is the number of my days: that I may know what I still lack.",
         "image": "images/mysteries/presentation.jpg",
         "alt": "Simeon holds the infant Christ in the Temple.",
         "w": 1600, "h": 1265,
         "credit": {"artist": "Andrea Mantegna", "work": "The Presentation", "date": "c. 1454", "licence": "Public domain"},
-        "reflection": "The psalmist asks one thing: the number of his days. Not out of morbidity, but the opposite — <em>that I may know what is wanting to me.</em> The old prayer-book counts our years as threescore and ten; whatever the number, the point is to hold it in the hand, awake. What is wanting to you is the question the second half of life is made for.",
+        "reflection": "The psalmist asks one thing: the number of his days. Not out of morbidity, but the opposite — <em>that I may know what I still lack.</em> The old prayer-book counts our years at seventy; whatever the number, the point is to hold it in the hand, awake. What you still lack is the question the second half of life is made for.",
         "question": "If twenty years is the number — what is wanting to me?",
         "act": "Make the tally: time · health · gifts · people. Not a plan; an inventory.",
         "fatima": "The seers were children; Francisco and Jacinta died young. Our Lady promised no length of days — only that <em>my Immaculate Heart will triumph.</em>",
     },
     {
         "n": 8,
-        "title": "Follow thou me",
-        "short": "Feed my lambs … follow thou me",
+        "title": "Follow me",
+        "short": "Feed my lambs … follow me",
         "verse": "John 21:15, 19",
-        "text": "Jesus saith to Simon Peter: Simon, son of John, lovest thou me more than these? He saith to him: Yea, Lord, thou knowest that I love thee. He saith to him: Feed my lambs. … And when he had said this, he saith to him: Follow me.",
+        "text": "Jesus said to Simon Peter: Simon, son of John, do you love me more than these? He said to him: Yes, Lord, you know that I love you. He said to him: Feed my lambs. … And when he had said this, he said to him: Follow me.",
         "image": "images/mysteries/ascension.jpg",
         "alt": "Christ ascends, blessing the disciples.",
         "w": 1600, "h": 2400,
         "credit": {"artist": "Rembrandt van Rijn", "work": "The Ascension", "date": "1636", "licence": "Public domain"},
-        "reflection": "Peter had failed, and was asked three times; then he was given work — not a punishment, a charge. What is left is not for keeping: it is for handing on. <em>Lovest thou me</em> comes before <em>feed my lambs</em>. Love is the only ground on which any of the rest of the work makes sense.",
+        "reflection": "Peter had failed, and was asked three times; then he was given work — not a punishment, a charge. What is left is not for keeping: it is for handing on. <em>Do you love me</em> comes before <em>feed my lambs</em>. Love is the only ground on which any of the rest of the work makes sense.",
         "question": "Who are the lambs I am asked to feed now — and who has fed me?",
         "act": "Do one thing today for someone younger in the faith — or one who has no one.",
         "fatima": "Our Lady’s first request at Fatima was not for the world but for the children: <em>Pray, pray very much, and make sacrifices for sinners.</em>",
@@ -168,7 +168,7 @@ DAYS = [
         "title": "Behold the handmaid",
         "short": "Behold the handmaid of the Lord",
         "verse": "Luke 1:38",
-        "text": "And Mary said: Behold the handmaid of the Lord: be it done to me according to thy word. And the angel departed from her.",
+        "text": "And Mary said: Behold, I am the handmaid of the Lord: let it be done to me according to your word. And the angel departed from her.",
         "image": "images/mysteries/coronation.jpg",
         "alt": "Mary is crowned Queen of Heaven.",
         "w": 1600, "h": 2181,
@@ -181,32 +181,32 @@ DAYS = [
 ]
 
 DAILY_PRAYER = [
-    "If thou art there, this is offered to thee: what is left of my life, in my hands — a few years, a little strength, some faith.",
-    "If thou art there, what else would be worth doing but thy will? Show me what thou wouldst have me do with what remains.",
+    "If you are there, this is offered to you: what is left of my life, in my hands — a few years, a little strength, some faith.",
+    "If you are there, what else would be worth doing but your will? Show me what you want me to do with what remains.",
     "Make me ready to let go of what is past, willing to begin again, and glad to be led. Through Christ our Lord. Amen.",
 ]
 
 PRAYERS = [
     {"title": "The Angel’s Prayer", "sub": "taught to the children at Fatima", "text": [
-        "My God, I believe, I adore, I hope, and I love thee. I ask pardon for those who do not believe, do not adore, do not hope, and do not love thee."]},
+        "My God, I believe, I adore, I hope, and I love you. I ask pardon for those who do not believe, do not adore, do not hope, and do not love you."]},
     {"title": "The Angel’s Prayer of Reparation", "text": [
-        "Most Holy Trinity — Father, Son, and Holy Ghost — I adore thee profoundly. I offer thee the most precious Body, Blood, Soul and Divinity of Jesus Christ, present in all the tabernacles of the world, in reparation for the outrages, sacrileges and indifferences by which he is offended. By the infinite merits of the Sacred Heart of Jesus and the intercession of the Immaculate Heart of Mary, I beg the conversion of poor sinners."]},
+        "Most Holy Trinity — Father, Son, and Holy Spirit — I adore you profoundly. I offer you the most precious Body, Blood, Soul and Divinity of Jesus Christ, present in all the tabernacles of the world, in reparation for the outrages, sacrileges and indifferences by which he is offended. By the infinite merits of the Sacred Heart of Jesus and the intercession of the Immaculate Heart of Mary, I beg the conversion of poor sinners."]},
     {"title": "The Sacrifice Prayer", "text": [
-        "O Jesus, this is for love of thee, and for the conversion of sinners, and in reparation for the offences committed against the Immaculate Heart of Mary."]},
+        "O Jesus, this is for love of you, and for the conversion of sinners, and in reparation for the offences committed against the Immaculate Heart of Mary."]},
     {"title": "The Fatima Prayer", "text": [
-        "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy."]},
+        "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of your mercy."]},
     {"title": "The Fatima Novena Prayer", "text": [
         "My dearest Mother Mary, behold me, your child, in prayer at your feet. Accept this Holy Rosary, which I offer you in accordance with your requests at Fatima, as a proof of my tender love for you, for the intentions of the Sacred Heart of Jesus, in atonement for the offenses committed against your Immaculate Heart, and for this special favour which I earnestly request in my Rosary Novena. (Here name your request.)",
         "I beg you to present my petition to your Divine Son. If you will pray for me, I cannot be refused. I know, dearest Mother, that you want me to seek God’s holy Will concerning my request. If what I ask for should not be granted, pray that I may receive that which will be of greater benefit to my soul.",
         "I offer you this Spiritual Bouquet of Roses because I love you. I put all my confidence in you, since your prayers before God are most powerful. For the greater glory of God and for the sake of Jesus, your loving Son, hear and grant my petition. Sweet Heart of Mary, be my salvation. Amen."]},
     {"title": "The Suscipe (St Ignatius)", "text": [
-        "Take, O Lord, and receive all my liberty, my memory, my understanding, and my whole will. All that I have and all that I possess thou hast given me: I give it all back to thee, and surrender it wholly to be governed by thy will. Give me love of thyself and thy grace, for this is enough for me."]},
+        "Take, O Lord, and receive all my freedom, my memory, my understanding, and my whole will. All that I have and all that I possess, you have given me: I give it all back to you, and surrender it wholly to be governed by your will. Give me love of yourself and your grace, for this is enough for me."]},
     {"title": "The Our Father", "text": [
-        "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]},
+        "Our Father in heaven, hallowed be your name; your kingdom come; your will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]},
     {"title": "The Hail Mary", "text": [
-        "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]},
+        "Hail Mary, full of grace, the Lord is with you; blessed are you among women, and blessed is the fruit of your womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]},
     {"title": "The Glory Be", "text": [
-        "Glory be to the Father, and to the Son, and to the Holy Ghost; as it was in the beginning, is now, and ever shall be, world without end. Amen."]},
+        "Glory be to the Father, and to the Son, and to the Holy Spirit; as it was in the beginning, is now, and will be for ever. Amen."]},
 ]
 
 ROSARY = {
@@ -215,18 +215,18 @@ ROSARY = {
     "creed": ("The Apostles\u2019 Creed", [
         "I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."]),
     "our_father": ("The Our Father", [
-        "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]),
+        "Our Father in heaven, hallowed be your name; your kingdom come; your will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]),
     "hail_mary": ("The Hail Mary", [
-        "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]),
+        "Hail Mary, full of grace, the Lord is with you; blessed are you among women, and blessed is the fruit of your womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]),
     "glory_be": ("The Glory Be", [
-        "Glory be to the Father, and to the Son, and to the Holy Spirit; as it was in the beginning, is now, and ever shall be, world without end. Amen."]),
+        "Glory be to the Father, and to the Son, and to the Holy Spirit; as it was in the beginning, is now, and will be for ever. Amen."]),
     "fatima": ("The Fatima Prayer", [
-        "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy. Amen."]),
+        "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of your mercy. Amen."]),
     "hail_holy_queen": ("The Hail Holy Queen", [
-        "Hail, Holy Queen, Mother of Mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+        "Hail, Holy Queen, Mother of Mercy, our life, our sweetness, and our hope. To you do we cry, poor banished children of Eve. To you do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, your eyes of mercy toward us, and after this our exile, show us the blessed fruit of your womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
         "V. Pray for us, O holy Mother of God.  R. That we may be made worthy of the promises of Christ."]),
     "collect": ("The Closing Prayer", [
-        "Let us pray. O God, whose only-begotten Son, by his life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we beseech thee, that, meditating upon these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."]),
+        "Let us pray. O God, whose only-begotten Son, by his life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we ask you, that, meditating on these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."]),
 }
 
 MYST_SRC = os.path.join(os.path.dirname(HERE), "rosary-mysteries", "data", "mysteries.json")
@@ -598,7 +598,7 @@ ${rows}`;
 <p><b>The desire.</b> God&rsquo;s will is usually found in what you most deeply desire &mdash; beneath the surface wants. <i>What are you asking for?</i></p>
 <p><b>Consolation and desolation.</b> Ignatius gave a rule: what brings peace, life and courage is of God; what leaves you agitated, drained and smaller is not. <i>In desolation, make no change.</i></p>
 <p><b>Freedom.</b> Indifference does not mean not caring. It means being ready to give up even the good for the better. <i>What are you holding so tightly that you cannot hear?</i></p>
-<p><b>Fruit.</b> <i>By their fruits you shall know them.</i> Give it time; watch what it produces.</p>
+<p><b>Fruit.</b> <i>By their fruits you will know them.</i> Give it time; watch what it produces.</p>
 <p><b>Another ear.</b> Samuel needed Eli. Take the hard question to a priest or a wise friend.</p></div>
 
 <div class="prayer-block"><h2>Honest notes</h2>
